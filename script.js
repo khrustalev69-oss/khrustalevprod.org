@@ -72,7 +72,21 @@ function initTabs() {
   });
 }
 
-/* 3. VIDEO PLAYERS */
+/* 3. VIDEO PLAYERS (KINESCOPE 4K) */
+const KINESCOPE_EMBEDS = {
+  "1190482799": "https://kinescope.io/embed/68rZff6TqVSFsfMvUNLxaF",
+  "1190482836": "https://kinescope.io/embed/hLY6BvPLs93j6DJvPzqdvr",
+  "1190482870": "https://kinescope.io/embed/sk58psJUT8dVmZEfb6P93e",
+  "1190482932": "https://kinescope.io/embed/524m5NjrD5FmpQdJwGE4FY",
+  "1190482143": "https://kinescope.io/embed/5SUxUQEHow3GxxGRnsqEbG",
+  "1190486414": "https://kinescope.io/embed/wzztr568kPRfoJWrXGFH4N",
+  "1249162291": "https://kinescope.io/embed/nGoA97g9vA28vX6sgXXNmV",
+  "1190482600": "https://kinescope.io/embed/fzgwQvHCwNfwwmsxwaTWgq",
+  "1190482719": "https://kinescope.io/embed/ooHeBKS5LxMsX8Mc2VBvkk",
+  "1173756846": "https://kinescope.io/embed/eDBvoam37CBH9zcnSQ6VY4"
+};
+
+
 function initVideoPlayers() {
   // Featured Case
   const featuredMedia = document.querySelector('.featured-media[data-vimeo-id]');
@@ -81,7 +95,7 @@ function initVideoPlayers() {
       const id = featuredMedia.dataset.vimeoId;
       const container = featuredMedia.querySelector('.media-player-container');
       if (container && !featuredMedia.classList.contains('is-playing')) {
-        container.innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        container.innerHTML = `<iframe src="${KINESCOPE_EMBEDS[id] || ('https://kinescope.io/embed/' + id)}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
         featuredMedia.classList.add('is-playing');
       }
     });
@@ -97,7 +111,7 @@ function initVideoPlayers() {
         document.querySelectorAll('.card-player iframe').forEach(frame => frame.remove());
         document.querySelectorAll('.case-card-media.is-playing').forEach(m => m.classList.remove('is-playing'));
 
-        playerContainer.innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;z-index:15;"></iframe>`;
+        playerContainer.innerHTML = `<iframe src="${KINESCOPE_EMBEDS[id] || ('https://kinescope.io/embed/' + id)}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;z-index:15;"></iframe>`;
         mediaBox.classList.add('is-playing');
       }
     });
