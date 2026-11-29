@@ -83,7 +83,7 @@ const KINESCOPE_EMBEDS = {
   "1249162291": "https://kinescope.io/embed/nGoA97g9vA28vX6sgXXNmV",
   "1190482600": "https://kinescope.io/embed/fzgwQvHCwNfwwmsxwaTWgq",
   "1190482719": "https://kinescope.io/embed/ooHeBKS5LxMsX8Mc2VBvkk",
-  "1173756846": "https://kinescope.io/embed/eDBvoam37CBH9zcnSQ6VY4"
+  "1173756846": "https://kinescope.io/embed/f5y3ufhJjZp3ypTakmsdmR"
 };
 
 
